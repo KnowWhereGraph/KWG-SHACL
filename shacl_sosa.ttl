@@ -10,7 +10,7 @@
 
 #########################  Shapes for classes (14 in total in SOSA) ############################
 
-### Shape for class sosa:ActuatorableProperty 
+### Shape for class sosa:ActuatableProperty
 sosa-shacl:ActuatablePropertyConstraint
 	a sh:NodeShape ;
 	sh:targetClass sosa:ActuatableProperty ;
@@ -201,7 +201,7 @@ sosa-shacl:ObservationConstraint
 		sh:class sosa:Procedure ;	
 	] ;
 	sh:property [
-	 	sh:path sosa:hasFeatureOfInterst ;
+		sh:path sosa:hasFeatureOfInterest ;
 	 	rdfs:comment "An observation is made on one and exactly one feature of interest."@en ;
 		sh:maxCount 1 ; 
 		sh:minCount 1 ;
@@ -273,7 +273,7 @@ sosa-shacl:PlatformConstraint
 ### Shapes for class sosa:Procedure
 sosa-shacl:ProcedureConstraint
 	a sh:NodeShape ;
-	sh:targetClass ssn:Procedure ;
+	sh:targetClass sosa:Procedure ;
 	
 	sh:property [
 		sh:path ssn:hasInput ;
@@ -514,8 +514,8 @@ sosa-shacl:isActedOnByRangeConstraint
 ### Shapes for property sosa:isFeatureOfInterestOf
 sosa-shacl:isFeatureOfInterestOfDomainConstraint
     a sh:NodeShape ;
-	sh:targetSubjectsOf sosa:isFeatureOfInterest ;
-	rdfs:comment "We restrict the domain of sosa:isFeatureOfInterest to sosa:FeatureOfInterest, sosa:Sample" ;
+	sh:targetSubjectsOf sosa:isFeatureOfInterestOf ;
+	rdfs:comment "We restrict the domain of sosa:isFeatureOfInterestOf to sosa:FeatureOfInterest, sosa:Sample" ;
 	sh:or (
 			[ sh:class sosa:FeatureOfInterest ]
 			[ sh:class sosa:Sample ]
@@ -523,8 +523,8 @@ sosa-shacl:isFeatureOfInterestOfDomainConstraint
 
 sosa-shacl:isFeatureOfInterestOfRangeConstraint
     a sh:NodeShape ;
-	sh:targetObjectsOf sosa:hosts ;
-	rdfs:comment "We restrict the range of sosa:isFeatureOfInterest to sosa:Observation, sosa:Actuation, sosa:Sampling" ;
+	sh:targetObjectsOf sosa:isFeatureOfInterestOf ;
+	rdfs:comment "We restrict the range of sosa:isFeatureOfInterestOf to sosa:Observation, sosa:Actuation, sosa:Sampling" ;
 	sh:or (
 			[ sh:class sosa:Observation ]
 			[ sh:class sosa:Actuation ]
@@ -644,7 +644,7 @@ sosa-shacl:madeBySensorDomainConstraint
 sosa-shacl:madeBySensorRangeConstraint
 	a sh:NodeShape ;
 	sh:targetObjectsOf sosa:madeBySensor ;
-	rdfs:comment "We restrict the range of sosa:madeBySensor to sosa:BySensor" ;
+	rdfs:comment "We restrict the range of sosa:madeBySensor to sosa:Sensor" ;
 	sh:class sosa:Sensor .
 
 ### Shapes for class sosa:madeObservation
