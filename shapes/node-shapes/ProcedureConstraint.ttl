@@ -11,7 +11,7 @@
 ### Shapes for class sosa:Procedure
 sosa-shacl:ProcedureConstraint
 	a sh:NodeShape ;
-	sh:targetClass ssn:Procedure ;
+	sh:targetClass sosa:Procedure ;
 	
 	sh:property [
 		sh:path ssn:hasInput ;

@@ -17,5 +17,5 @@ sosa-shacl:madeBySensorDomainConstraint
 sosa-shacl:madeBySensorRangeConstraint
 	a sh:NodeShape ;
 	sh:targetObjectsOf sosa:madeBySensor ;
-	rdfs:comment "We restrict the range of sosa:madeBySensor to sosa:BySensor" ;
+	rdfs:comment "We restrict the range of sosa:madeBySensor to sosa:Sensor" ;
 	sh:class sosa:Sensor .
